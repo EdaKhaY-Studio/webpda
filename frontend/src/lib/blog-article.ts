@@ -36,7 +36,7 @@ export function articleWhatsAppShare({ title, slug, shareHook }: { title: string
 
 export function articleAuthor({ author, authorRole }: { author?: string; authorRole?: string }) {
   const name = author?.trim() || "Kholid Yagha";
-  const role = name === "Kholid Yagha" ? "Founder Paham Digital Agency" : authorRole?.trim();
+  const role = authorRole?.trim() || (name === "Kholid Yagha" ? "Founder Paham Digital Agency" : undefined);
   return { name, role };
 }
 

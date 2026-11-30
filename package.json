@@ -12,7 +12,7 @@
     "lint": "npm --prefix frontend run lint"
   },
   "optionalDependencies": {
-    "@next/swc-linux-x64-gnu": "16.4.3",
+    "@next/swc-linux-x64-gnu": "16.4.6",
     "@tailwindcss/oxide-linux-x64-gnu": "4.3.3",
     "lightningcss-linux-x64-gnu": "1.32.0"
   }

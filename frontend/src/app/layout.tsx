@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "Paham Digital Agency membantu bisnis dan UMKM di Aceh melalui jasa pembuatan website profesional, Web Application, AI Customer Service humanis, dan automasi bisnis.",
   keywords: SITE_CONFIG.seo.keywords,
   authors: [{ name: SITE_CONFIG.name }],
-  metadataBase: new URL("https://pahamdigital.online"),
+  metadataBase: new URL(SITE_CONFIG.url),
   alternates: { canonical: "/" },
   openGraph: {
     title: "Paham Digital Agency Aceh | Website, AI & Automasi Bisnis",

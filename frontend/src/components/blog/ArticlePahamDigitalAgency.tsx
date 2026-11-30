@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import {
   Building2,
   MapPin,
@@ -22,7 +21,6 @@ import {
   ChevronDown,
   ArrowRight,
   ExternalLink,
-  Send,
   Sparkles,
   Layers,
   Store,
@@ -34,11 +32,7 @@ import {
   Lightbulb,
 } from "lucide-react";
 
-interface Props {
-  waShareUrl: string;
-}
-
-export default function ArticlePahamDigitalAgency({ waShareUrl }: Props) {
+export default function ArticlePahamDigitalAgency() {
   // State for interactive FAQ accordion
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -1092,100 +1086,6 @@ export default function ArticlePahamDigitalAgency({ waShareUrl }: Props) {
           </span>
         </div>
       </section>
-
-      {/* ── RELATED ARTICLES ─────────────────────────────────── */}
-      <section aria-label="Artikel Terkait" className="space-y-4 pt-6 border-t border-white/10">
-        <div className="flex items-center gap-2 text-xs font-geom uppercase tracking-widest text-[#F45B1A] font-bold">
-          <BookOpenText className="w-4 h-4" />
-          <span>ARTIKEL EDUKASI TEKNOLOGI LAINNYA</span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Link
-            href="/blog/apa-itu-gemini-4-hydrogen/"
-            className="p-4 rounded-xl bg-[#140E0B] border border-white/10 hover:border-[#F45B1A]/40 transition-all flex flex-col justify-between group"
-          >
-            <div className="space-y-2">
-              <span className="text-[10px] font-geom font-bold px-2 py-0.5 rounded bg-[#F45B1A]/10 text-[#F45B1A] border border-[#F45B1A]/20 uppercase">
-                Artikel 06
-              </span>
-              <h4 className="font-geom font-bold text-sm text-[#F7F1EB] group-hover:text-[#F45B1A] transition-colors leading-snug">
-                Gemini 4 Hydrogen Itu Apa? AI Lebih Gesit untuk Coding!
-              </h4>
-              <p className="font-outfit text-xs text-[#A99A90] line-clamp-2">
-                Eksplorasi model frontier Google 2.5x lebih cepat untuk agentic workflow dan coding.
-              </p>
-            </div>
-            <div className="flex items-center gap-1 text-xs font-geom text-[#F45B1A] pt-3 mt-2 border-t border-white/5">
-              <span>Baca Selengkapnya</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </Link>
-
-          <Link
-            href="/blog/apa-itu-gemini-4-carbon/"
-            className="p-4 rounded-xl bg-[#140E0B] border border-white/10 hover:border-[#F45B1A]/40 transition-all flex flex-col justify-between group"
-          >
-            <div className="space-y-2">
-              <span className="text-[10px] font-geom font-bold px-2 py-0.5 rounded bg-[#F45B1A]/10 text-[#F45B1A] border border-[#F45B1A]/20 uppercase">
-                Artikel 05
-              </span>
-              <h4 className="font-geom font-bold text-sm text-[#F7F1EB] group-hover:text-[#F45B1A] transition-colors leading-snug">
-                Gemini 4 Carbon: AI untuk Proyek Kompleks
-              </h4>
-              <p className="font-outfit text-xs text-[#A99A90] line-clamp-2">
-                Analisis mendalam AI penalaran tingkat tinggi untuk coding, cybersecurity, dan 3D.
-              </p>
-            </div>
-            <div className="flex items-center gap-1 text-xs font-geom text-[#F45B1A] pt-3 mt-2 border-t border-white/5">
-              <span>Baca Selengkapnya</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </Link>
-
-          <Link
-            href="/blog/apa-itu-geo/"
-            className="p-4 rounded-xl bg-[#140E0B] border border-white/10 hover:border-[#F45B1A]/40 transition-all flex flex-col justify-between group"
-          >
-            <div className="space-y-2">
-              <span className="text-[10px] font-geom font-bold px-2 py-0.5 rounded bg-[#F45B1A]/10 text-[#F45B1A] border border-[#F45B1A]/20 uppercase">
-                Artikel 04
-              </span>
-              <h4 className="font-geom font-bold text-sm text-[#F7F1EB] group-hover:text-[#F45B1A] transition-colors leading-snug">
-                Apa Itu GEO? Cara Agar Bisnis Direkomendasikan AI
-              </h4>
-              <p className="font-outfit text-xs text-[#A99A90] line-clamp-2">
-                Strategi agar kehadiran bisnismu mudah dipahami dan direferensikan oleh AI Search engine.
-              </p>
-            </div>
-            <div className="flex items-center gap-1 text-xs font-geom text-[#F45B1A] pt-3 mt-2 border-t border-white/5">
-              <span>Baca Selengkapnya</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* ── WHATSAPP SHARE BUTTON ────────────────────────────── */}
-      <div className="p-6 rounded-2xl bg-[#17100D] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="space-y-1 text-center sm:text-left">
-          <h4 className="font-geom font-bold text-base text-[#F7F1EB]">
-            Bagikan Profil &amp; Artikel Ini
-          </h4>
-          <p className="font-outfit text-xs sm:text-sm text-[#A99A90]">
-            Bantu rekan pengusaha dan UMKM di Aceh mengenal solusi digital dan kisah rintisan PDA.
-          </p>
-        </div>
-        <a
-          href={waShareUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-medium text-xs sm:text-sm transition-all shadow-md active:scale-95 shrink-0"
-        >
-          <Send className="w-4 h-4" />
-          <span>Bagikan ke WhatsApp</span>
-        </a>
-      </div>
     </div>
   );
 }

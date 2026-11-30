@@ -1,13 +1,17 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
-import { BLOG_POSTS, buildWAUrl } from "@/lib/site-config";
+import { AI_CUSTOMER_SERVICE_UMKM_SLUG, BLOG_POSTS, buildWAUrl, MENOLAK_LUPA_GAZA_SLUG, SITE_CONFIG, WEB_APPLICATION_SLUG } from "@/lib/site-config";
+import { articleAuthor, articleCanonical } from "@/lib/blog-article";
 import type { Metadata } from "next";
 import {
-  ArrowLeft,
   ArrowUpRight,
   Calendar,
+  CalendarDays,
   Clock,
+  Clock3,
   User,
+  UserRound,
   MessageSquare,
 } from "lucide-react";
 import ReadingProgressBar from "@/components/blog/ReadingProgressBar";
@@ -19,6 +23,11 @@ import ArticleApaItuGeo from "@/components/blog/ArticleApaItuGeo";
 import ArticleGemini4Carbon from "@/components/blog/ArticleGemini4Carbon";
 import ArticleGemini4Hydrogen from "@/components/blog/ArticleGemini4Hydrogen";
 import ArticlePahamDigitalAgency from "@/components/blog/ArticlePahamDigitalAgency";
+import ArticleGemini4Neon, { NEON_TOC } from "@/components/blog/ArticleGemini4Neon";
+import ArticleFooter from "@/components/blog/ArticleFooter";
+import ArticleAICustomerServiceUMKM, { ArticleUMKMSynopsis, UMKM_TOC } from "@/components/blog/ArticleAICustomerServiceUMKM";
+import ArticleMenolakLupaGaza, { ArticleGazaOpening, ArticleGazaSynopsis, GAZA_TOC } from "@/components/blog/ArticleMenolakLupaGaza";
+import ArticleWebApplication from "@/components/blog/ArticleWebApplication";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,14 +40,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) return {};
 
-  const canonicalUrl = `https://pahamdigital.online/blog/${post.slug}/`;
-  const imageUrl = `https://pahamdigital.online${post.coverImage || "/images/blog/domain-vs-hosting-cover.jpg"}`;
+  const canonicalUrl = articleCanonical(post.slug);
+  const imageUrl = new URL(post.socialImage || post.coverImage || "/images/blog/domain-vs-hosting-cover.jpg", SITE_CONFIG.url).href;
 
   return {
     title: post.seoTitle || `${post.title} — Paham Digital Agency`,
     description: post.metaDescription || post.excerpt,
-    keywords: [post.primaryKeyword, ...(post.additionalKeywords || [])].filter(Boolean),
+    keywords: post.slug === MENOLAK_LUPA_GAZA_SLUG ? null : [post.primaryKeyword, ...(post.additionalKeywords || [])].filter(Boolean),
     alternates: { canonical: canonicalUrl },
+    ...(!post.publishedAt && { robots: { index: false, follow: false } }),
     openGraph: {
       title: post.ogTitle || post.title,
       description: post.ogDescription || post.excerpt,
@@ -46,13 +56,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Paham Digital Agency",
       locale: "id_ID",
       type: "article",
-      publishedTime: `${post.publishedAt}T08:00:00+07:00`,
-      authors: [post.author],
+      ...(post.publishedAt && { publishedTime: `${post.publishedAt}T08:00:00+07:00` }),
+      ...(post.slug === MENOLAK_LUPA_GAZA_SLUG && { modifiedTime: "2026-11-29T08:00:00+07:00" }),
+      authors: [articleAuthor(post).name],
       images: [
         {
           url: imageUrl,
           width: 1200,
-          height: 675,
+          height: post.socialImage ? 630 : 675,
           alt: post.coverAlt || post.title,
         },
       ],
@@ -61,13 +72,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: post.ogTitle || post.title,
       description: post.ogDescription || post.excerpt,
-      images: [imageUrl],
+      images: [{ url: imageUrl, alt: post.coverAlt || post.title }],
     },
   };
 }
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("id-ID", {
+    timeZone: "Asia/Jakarta",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -200,13 +212,20 @@ export default async function BlogPostPage({ params }: Props) {
 
   if (!post) notFound();
 
-  const canonicalUrl = `https://pahamdigital.online/blog/${post.slug}/`;
-  const imageUrl = `https://pahamdigital.online${post.coverImage || "/images/blog/domain-vs-hosting-cover.jpg"}`;
-  
-  const waShareUrl = `https://wa.me/?text=${encodeURIComponent(
-    `${post.title} — Paham Digital Agency\n${canonicalUrl}`
-  )}`;
+  const canonicalUrl = articleCanonical(post.slug);
+  const imageUrl = new URL(post.coverImage || "/images/blog/domain-vs-hosting-cover.jpg", SITE_CONFIG.url).href;
+  const author = articleAuthor(post);
 
+  const isArticle11 = post.slug === WEB_APPLICATION_SLUG;
+  const isArticle10 = post.slug === MENOLAK_LUPA_GAZA_SLUG;
+  const isArticle09 = post.slug === AI_CUSTOMER_SERVICE_UMKM_SLUG;
+  const splitHero = isArticle09 || isArticle11;
+  const splitHeroGrid = `grid items-center gap-6 lg:grid-cols-[minmax(0,56fr)_minmax(0,44fr)] ${isArticle11 ? "lg:gap-8" : "lg:gap-10"}`;
+  const introGrid = isArticle09 || isArticle10;
+  const isArticle08 = post.slug === "apa-itu-gemini-4-neon";
+  const emphasizedTitle = isArticle11 ? "Apa Itu Web Aplikasi?" : isArticle10 ? "Menolak Lupa" : "AI Customer Service";
+  const [titleBefore, titleAfter] = splitHero || isArticle10 ? post.title.split(emphasizedTitle) : [];
+  const [neonTitleBefore, neonTitleAfter] = isArticle08 ? post.title.split("Gemini 4 Neon") : [];
   const isArticle07 = post.slug === "apa-itu-paham-digital-agency";
   const isArticle06 = post.slug === "apa-itu-gemini-4-hydrogen";
   const isArticle05 = post.slug === "apa-itu-gemini-4-carbon";
@@ -214,7 +233,13 @@ export default async function BlogPostPage({ params }: Props) {
   const isArticle03 = post.slug === "kenapa-bisnis-perlu-website";
   const isArticle02 = post.slug === "apa-itu-seo-website-sepi-pengunjung";
 
-  const tocItems = isArticle07
+  const tocItems = isArticle10
+    ? GAZA_TOC
+    : isArticle09
+    ? UMKM_TOC
+    : isArticle08
+    ? [...NEON_TOC, { id: "sumber", number: "★", title: "Sumber" }]
+    : isArticle07
     ? TOC_PAHAM_DIGITAL_AGENCY_ITEMS
     : isArticle06
     ? TOC_GEMINI_4_HYDROGEN_ITEMS
@@ -228,7 +253,11 @@ export default async function BlogPostPage({ params }: Props) {
     ? TOC_SEO_ITEMS
     : TOC_DOMAIN_HOSTING_ITEMS;
 
-  const waConsultMessage = isArticle07
+  const waConsultMessage = isArticle09
+    ? "Halo Tim Paham Digital! Saya membaca artikel AI Customer Service untuk UMKM dan ingin berdiskusi mengenai automasi chat dan pencatatan pesanan."
+    : isArticle08
+    ? "Halo Tim Paham Digital! Saya membaca artikel Gemini 4 Neon dan ingin berdiskusi mengenai integrasi AI untuk pekerjaan rutin bisnis saya."
+    : isArticle07
     ? "Halo Tim Paham Digital Agency! Saya membaca artikel profil 'Pernah Dengar Paham Digital Agency? Kenalan dengan Digital Agency dari Aceh yang Dirintis Sejak Usia 14 Tahun!' dan ingin berdiskusi mengenai solusi digital untuk bisnis saya."
     : isArticle06
     ? "Halo Tim Paham Digital! Saya membaca artikel 'Gemini 4 Hydrogen Itu Apa? Baru 2 Hari Setelah Carbon, Google Hadirkan AI yang Lebih Gesit!' dan ingin berdiskusi mengenai implementasi AI dan automasi sistem bisnis saya."
@@ -260,22 +289,25 @@ export default async function BlogPostPage({ params }: Props) {
         "name": post.seoTitle || post.title,
         "description": post.metaDescription || post.excerpt,
         "image": imageUrl,
-        "datePublished": `${post.publishedAt}T08:00:00+07:00`,
-        "dateModified": `${post.publishedAt}T08:00:00+07:00`,
+        ...(post.publishedAt && { "datePublished": `${post.publishedAt}T08:00:00+07:00` }),
+        ...(post.publishedAt && { "dateModified": isArticle10 ? "2026-11-29T08:00:00+07:00" : `${post.publishedAt}T08:00:00+07:00` }),
         "inLanguage": "id-ID",
+        "articleSection": post.category,
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": canonicalUrl,
         },
         "author": {
           "@type": "Person",
-          "name": post.author,
-          "jobTitle": post.authorRole,
-          "url": "https://pahamdigital.online",
-          "worksFor": {
-            "@type": "Organization",
-            "name": "Paham Digital Agency",
-          },
+          "name": author.name,
+          "jobTitle": author.role,
+          ...(author.name === "Kholid Yagha" && {
+            "url": SITE_CONFIG.url,
+            "worksFor": {
+              "@type": "Organization",
+              "name": SITE_CONFIG.name,
+            },
+          }),
         },
         "publisher": {
           "@type": "Organization",
@@ -315,27 +347,118 @@ export default async function BlogPostPage({ params }: Props) {
     ],
   };
 
-  const figCaption = isArticle07
+  const figCaption = isArticle08
+    ? "Tabung pelepasan gas bercahaya dalam ilustrasi editorial Paham Digital Agency."
+    : isArticle07
     ? "Poster editorial profil Paham Digital Agency (PDA) dari Meulaboh, Aceh Barat: inovasi digital, website, aplikasi web, AI bisnis, automasi, SEO, dan GEO."
     : isArticle06
     ? "Ilustrasi visual perbandingan tiga model Google AI: Gemini 4 Argon (satpam junior terlatih), Gemini 4 Hydrogen (satpam senior muda yang gesit, 2.5x lebih cepat), dan Gemini 4 Carbon (satpam senior spesialis untuk tugas kompleks)."
     : isArticle05
-    ? "Poster edukasi Paham Digital Agency tentang Gemini 4 Argon dan Gemini 4 Carbon untuk coding, cybersecurity, agentic workflow, dan pengembangan 3D."
+    ? "Ilustrasi editorial peninjauan kode untuk artikel Gemini 4 Carbon."
     : isArticle04
-    ? "Ilustrasi visual: Diorama 3D miniatur komplek perumahan analogi Pak RT dan Tetangga Baru untuk memahami konsep Generative Engine Optimization (GEO) dan AI Search."
+    ? "Ilustrasi editorial cara jawaban AI menyertakan rujukan."
     : isArticle03
-    ? "Ilustrasi visual: Lingkungan bisnis, media sosial (smartphone), pencarian (kaca pembesar), dan toko digital (layar komputer) sebagai gambaran pentingnya website untuk bisnis."
+    ? "Ilustrasi editorial sebuah kedai kopi dengan etalase digitalnya."
     : isArticle02
-    ? "Ilustrasi visual: Analogi Pak RT (Google Search), warga yang bertanya (pengguna internet), petugas pendata (Googlebot), dan buku catatan warga (Google Index) untuk memahami cara kerja SEO."
-    : "Ilustrasi visual: Analogi rumah untuk memahami peran Domain (alamat), Hosting (bangunan server), dan File Website (perabot & isi rumah).";
+    ? "Ilustrasi editorial pemantauan visibilitas pencarian dan trafik situs."
+    : "Ilustrasi editorial hubungan alamat domain dengan server yang menampung situs.";
+
+  const AuthorIcon = isArticle11 ? UserRound : User;
+  const DateIcon = isArticle11 ? CalendarDays : Calendar;
+  const ReadingTimeIcon = isArticle11 ? Clock3 : Clock;
+  const breadcrumbLinkStyle = isArticle11
+    ? "inline-flex min-h-11 items-center hover:text-[#F45B1A] motion-safe:transition-colors"
+    : "hover:text-[#F45B1A] transition-colors";
+  const breadcrumb = (
+    <nav aria-label="Breadcrumb" className={`flex items-center gap-2 text-xs text-[#A99A90] sm:text-sm ${isArticle11 ? "mb-4 flex-wrap" : ""}`}>
+      <Link href="/" className={breadcrumbLinkStyle}>Beranda</Link>
+      <span>/</span>
+      <Link href="/blog/" className={breadcrumbLinkStyle}>Blog</Link>
+      <span>/</span>
+      <span aria-current="page" className="text-[#F7F1EB] font-medium truncate max-w-[200px] sm:max-w-none">
+        {isArticle11 ? emphasizedTitle : post.articleNumber ? `Artikel ${post.articleNumber}: ${post.title}` : post.title}
+      </span>
+    </nav>
+  );
+
+  const sidebar = (
+    <aside className={introGrid ? "contents lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:block lg:space-y-6" : `top-28 space-y-6 lg:col-span-4 ${isArticle08 ? "lg:sticky" : "sticky"}`}>
+
+      {/* Table of Contents Component */}
+      <div className={introGrid ? "order-2 min-w-0" : isArticle08 ? "hidden lg:block" : undefined}>
+        <TableOfContents items={tocItems} />
+      </div>
+
+      {/* Branded Consultation Card */}
+      {!isArticle10 && <div className={`${splitHero ? "order-4 " : ""}p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-[#17100D] to-[#120C09] border border-[#F45B1A]/35 shadow-xl space-y-4 sr-auto`} style={{ "--sr-duration": "900ms", "--sr-delay": "200ms" } as React.CSSProperties}>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F45B1A]/10 border border-[#F45B1A]/20 text-xs font-geom text-[#F45B1A] font-semibold">
+          <MessageSquare className="w-3.5 h-3.5" />
+          <span>KONSULTASI GRATIS</span>
+        </div>
+
+        <h3 className="font-geom font-bold text-xl text-[#F7F1EB] leading-snug">
+          {isArticle08
+            ? "Mau Menerapkan AI untuk Pekerjaan Berulang?"
+            : isArticle07
+            ? "Mau Berkonsultasi Solusi Website, AI, atau Sistem Bisnismu?"
+            : isArticle06
+            ? "Ingin Mengintegrasikan Solusi AI & Automasi ke Bisnis Anda?"
+            : isArticle05
+            ? "Ingin Mengintegrasikan Solusi AI ke Bisnis Anda?"
+            : isArticle04
+            ? "Mau Bisnismu Siap Dikenal & Direkomendasikan AI?"
+            : isArticle03
+            ? "Mau Punya Rumah Digital Sendiri untuk Bisnismu?"
+            : isArticle02
+            ? "Website Bisnismu Masih Sepi Pengunjung?"
+            : "Mau Membangun Website untuk Bisnismu?"}
+        </h3>
+
+        <p className="font-outfit text-xs sm:text-sm text-[#A99A90] leading-relaxed">
+          {isArticle08
+            ? "Paham Digital Agency membantu tim merancang integrasi AI dan automasi yang sesuai dengan alur kerja bisnis."
+            : isArticle07
+            ? "Paham Digital Agency siap menjadi partner digital bisnismu di Aceh melalui website profesional, aplikasi web, AI customer service, dan automasi sistem."
+            : isArticle06
+            ? "Paham Digital Agency membantu bisnis merancang website modern, sistem automasi alur kerja, dan integrasi AI cerdas yang cepat, aman, dan efisien."
+            : isArticle05
+            ? "Paham Digital Agency membantu bisnis merancang website profesional, sistem automasi alur kerja, dan integrasi kecerdasan buatan terapan yang aman dan teruji."
+            : isArticle04
+            ? "Paham Digital Agency membantu bisnis membangun website profesional berarsitektur semantik yang siap dipahami Google dan sistem pencarian AI generasi baru."
+            : isArticle03
+            ? "Paham Digital Agency membantu UMKM membangun website profesional yang siap ditemukan di Google dan sistem pencarian AI, bukan sekadar ramai saat viral."
+            : isArticle02
+            ? "Paham Digital Agency membantu bisnismu membangun website profesional yang cepat, ramah mobile, dan terstruktur rapi untuk mempermudah Google Search mengenali bisnis Anda."
+            : "Paham Digital Agency siap membantu bisnis membangun kehadiran digital melalui website profesional, web application, AI Customer Service, dan automasi bisnis."}
+        </p>
+
+        <p className="font-geom font-bold text-xs uppercase tracking-wider text-[#F45B1A]">
+          Paham Bisnisnya, Otomatiskan Sistemnya.
+        </p>
+
+        <a
+          href={waConsultUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-[#F45B1A] hover:bg-[#FF6A2A] text-white font-outfit font-bold text-sm transition-all shadow-lg shadow-[#F45B1A]/30 active:scale-95"
+        >
+          <span>Diskusikan Proyek</span>
+          <ArrowUpRight className="w-4 h-4" />
+        </a>
+      </div>}
+
+    </aside>
+  );
 
   return (
     <>
       {/* ── JSON-LD Structured Data ───────────────────────────────── */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {(!isArticle11 || post.publishedAt) && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
 
       {/* ── Reading Progress Bar ──────────────────────────────────── */}
       <ReadingProgressBar />
@@ -343,25 +466,16 @@ export default async function BlogPostPage({ params }: Props) {
       <article className="bg-[#0B0807] bg-grid-texture min-h-screen text-[#F7F1EB] font-outfit pt-28 sm:pt-32 pb-24">
         
         {/* ── 01. BREADCRUMB NAVIGATION ─────────────────────────────── */}
-        <div className="container-site mb-6 sm:mb-8 sr-auto" style={{ "--sr-duration": "850ms" } as React.CSSProperties}>
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-[#A99A90]">
-            <Link href="/" className="hover:text-[#F45B1A] transition-colors">
-              Beranda
-            </Link>
-            <span>/</span>
-            <Link href="/blog/" className="hover:text-[#F45B1A] transition-colors">
-              Blog
-            </Link>
-            <span>/</span>
-            <span className="text-[#F7F1EB] font-medium truncate max-w-[200px] sm:max-w-none">
-              {post.articleNumber ? `Artikel ${post.articleNumber}: ${post.title}` : post.title}
-            </span>
-          </nav>
-        </div>
+        {!isArticle11 && (
+          <div className="container-site mb-6 sm:mb-8 sr-auto" style={{ "--sr-duration": "850ms" } as React.CSSProperties}>
+            {breadcrumb}
+          </div>
+        )}
 
         {/* ── 02. ARTICLE HEADER ────────────────────────────────────── */}
-        <header className="container-site mb-10 sm:mb-14 sr-auto" style={{ "--sr-duration": "900ms", "--sr-delay": "100ms" } as React.CSSProperties}>
-          <div className="max-w-4xl">
+        <header className={`container-site mb-10 sm:mb-14 sr-auto ${splitHero ? splitHeroGrid : isArticle10 ? "mx-auto max-w-5xl" : ""}`} style={{ "--sr-duration": "900ms", "--sr-delay": "100ms" } as React.CSSProperties}>
+          <div className="min-w-0 max-w-4xl">
+            {isArticle11 && breadcrumb}
             {/* Category & Series Pill */}
             <div className="flex flex-wrap items-center gap-2 mb-5">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#17100D] border border-white/10 text-xs text-[#A99A90] uppercase tracking-wider font-medium">
@@ -376,7 +490,15 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             {/* Title (H1 in Geom) */}
-            {isArticle07 ? (
+            {splitHero || isArticle10 ? (
+              <h1 className="mb-5 font-geom text-[30px] font-bold leading-[1.14] tracking-tight text-[#F7F1EB] sm:text-[40px] lg:text-[46px]">
+                {titleBefore}<span className="text-[#F45B1A]">{emphasizedTitle}</span>{titleAfter}
+              </h1>
+            ) : isArticle08 ? (
+              <h1 className="font-geom font-bold text-[32px] sm:text-[44px] lg:text-[52px] text-[#F7F1EB] leading-[1.14] tracking-tight mb-5">
+                {neonTitleBefore}<span className="text-[#F45B1A]">Gemini 4 Neon</span>{neonTitleAfter}
+              </h1>
+            ) : isArticle07 ? (
               <h1 className="font-geom font-bold text-[28px] sm:text-[40px] lg:text-[46px] text-[#F7F1EB] leading-[1.14] tracking-tight mb-5">
                 Pernah Dengar Paham Digital Agency?{" "}
                 <span className="text-[#F45B1A]">
@@ -428,146 +550,132 @@ export default async function BlogPostPage({ params }: Props) {
             )}
 
             {/* Subtitle */}
-            <p className="font-outfit text-base sm:text-lg lg:text-xl text-[#A99A90] leading-relaxed mb-6 max-w-3xl">
+            {!splitHero && !isArticle10 && <p className="font-outfit text-base sm:text-lg lg:text-xl text-[#A99A90] leading-relaxed mb-6 max-w-3xl">
               {post.subtitle || post.excerpt}
-            </p>
+            </p>}
 
             {/* Metadata Bar */}
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-[#A99A90] pt-5 border-t border-white/10">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-full bg-[#F45B1A]/20 border border-[#F45B1A]/30 flex items-center justify-center text-[#F45B1A]">
-                  <User className="w-3.5 h-3.5" />
+                  <AuthorIcon aria-hidden="true" className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <span className="text-[#F7F1EB] font-bold">{post.author}</span>
-                  <span className="text-[#A99A90] text-xs block sm:inline sm:ml-1">
-                    ({post.authorRole})
-                  </span>
+                  <span className="text-[#F7F1EB] font-bold">{author.name}</span>
+                  {author.role && (
+                    <span className="text-[#A99A90] text-xs block sm:inline sm:ml-1">
+                      ({author.role})
+                    </span>
+                  )}
                 </div>
               </div>
 
               <span className="hidden sm:inline">·</span>
 
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#F45B1A]" />
-                <span>{formatDate(post.publishedAt)}</span>
+                {(!isArticle11 || post.publishedAt) && <DateIcon aria-hidden="true" className="w-4 h-4 text-[#F45B1A]" />}
+                <span>{post.publishedAt ? formatDate(post.publishedAt) : isArticle11 ? "Draf" : isArticle10 && post.draftedAt ? `Draf · ${formatDate(post.draftedAt)} WIB` : "Menunggu jadwal tayang"}</span>
               </div>
 
               <span>·</span>
 
               <div className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#F45B1A]" />
+                <ReadingTimeIcon aria-hidden="true" className="w-4 h-4 text-[#F45B1A]" />
                 <span>{post.readingTime} menit baca</span>
               </div>
             </div>
           </div>
+          {splitHero && (
+            <figure>
+              <div className="overflow-hidden rounded-3xl border border-white/12 bg-[#17100D]">
+                {post.coverImageSmall ? (
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcSet={`${post.coverImageSmall} 640w, ${post.coverImage} 1200w`}
+                      sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 56px), (max-width: 1319px) calc(44vw - 53px), 525px"
+                    />
+                    <Image src={post.coverImage} alt={post.coverAlt} width={1200} height={675} loading="eager" fetchPriority="high" className="aspect-video h-auto w-full object-cover" />
+                  </picture>
+                ) : (
+                  <Image src={post.coverImage} alt={post.coverAlt} width={1200} height={675} priority className="aspect-video h-auto w-full object-cover" />
+                )}
+              </div>
+              {isArticle10 && <figcaption className="mt-2 text-sm text-[#A99A90]">Ilustrasi editorial</figcaption>}
+            </figure>
+          )}
         </header>
 
         {/* ── 03. EDITORIAL COVER ILLUSTRATION (16:9) ───────────────── */}
-        <div className="container-site mb-12 sm:mb-16 sr-auto" style={{ "--sr-duration": "900ms", "--sr-delay": "150ms" } as React.CSSProperties}>
+        {!splitHero && <div className="container-site mb-12 sm:mb-16 sr-auto" style={{ "--sr-duration": "900ms", "--sr-delay": "150ms" } as React.CSSProperties}>
           <div className="max-w-5xl mx-auto">
             <figure className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-white/12 bg-[#0B0807] shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
-              <img
+              <Image
                 src={post.coverImage || "/images/blog/domain-vs-hosting-cover.jpg"}
                 alt={post.coverAlt || post.title}
+                width={1200}
+                height={675}
                 className="w-full h-full object-cover"
-                loading="eager"
+                priority={isArticle10}
               />
             </figure>
             <figcaption className="mt-3 text-center text-xs text-[#A99A90] font-outfit">
-              {figCaption}
+              {isArticle10 ? "Ilustrasi editorial" : figCaption}
             </figcaption>
           </div>
-        </div>
+        </div>}
 
         {/* ── 04. EDITORIAL BODY & SIDEBAR CONTAINER ────────────────── */}
-        <div className="container-site">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start max-w-6xl mx-auto">
+        {isArticle11 ? <ArticleWebApplication post={post} /> : <div className="container-site">
+          <div className={`mx-auto grid max-w-6xl grid-cols-1 items-start lg:grid-cols-12 lg:gap-x-14 ${introGrid ? "gap-y-7 lg:gap-y-10" : "gap-10 lg:gap-14"}`}>
+            {introGrid && (
+              <div className="order-1 min-w-0 lg:col-span-8 lg:col-start-1 lg:row-start-1">
+                {isArticle10 ? <ArticleGazaSynopsis /> : <ArticleUMKMSynopsis />}
+              </div>
+            )}
+            {introGrid && sidebar}
             
             {/* ── Left Column: Editorial Content (Max ~780px) ───────── */}
-            <div className="lg:col-span-8">
-              {isArticle07 ? (
-                <ArticlePahamDigitalAgency waShareUrl={waShareUrl} />
+            <div className={`min-w-0 lg:col-span-8 ${introGrid ? "order-3 lg:col-start-1 lg:row-start-2" : ""}`}>
+              {isArticle08 && (
+                <div className="mb-7 lg:hidden">
+                  <TableOfContents items={tocItems} />
+                </div>
+              )}
+              {isArticle10 ? (
+                <>
+                  <ArticleGazaOpening />
+                  <ArticleMenolakLupaGaza />
+                </>
+              ) : isArticle09 ? (
+                <ArticleAICustomerServiceUMKM />
+              ) : isArticle08 ? (
+                <ArticleGemini4Neon />
+              ) : isArticle07 ? (
+                <ArticlePahamDigitalAgency />
               ) : isArticle06 ? (
-                <ArticleGemini4Hydrogen waShareUrl={waShareUrl} />
+                <ArticleGemini4Hydrogen />
               ) : isArticle05 ? (
-                <ArticleGemini4Carbon waShareUrl={waShareUrl} />
+                <ArticleGemini4Carbon />
               ) : isArticle04 ? (
-                <ArticleApaItuGeo waShareUrl={waShareUrl} />
+                <ArticleApaItuGeo />
               ) : isArticle03 ? (
-                <ArticleKenapaBisnisPerluWebsite waShareUrl={waShareUrl} />
+                <ArticleKenapaBisnisPerluWebsite />
               ) : isArticle02 ? (
-                <ArticleSeoWebsiteSepi waShareUrl={waShareUrl} />
+                <ArticleSeoWebsiteSepi />
               ) : (
-                <ArticleDomainVsHosting waShareUrl={waShareUrl} />
+                <ArticleDomainVsHosting />
               )}
             </div>
 
-            {/* ── Right Column: Sticky Sidebar (Desktop Only) ──────── */}
-            <aside className="lg:col-span-4 sticky top-28 space-y-6">
-              
-              {/* Table of Contents Component */}
-              <TableOfContents items={tocItems} />
+            {!introGrid && sidebar}
 
-              {/* Branded Consultation Card */}
-              <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-[#17100D] to-[#120C09] border border-[#F45B1A]/35 shadow-xl space-y-4 sr-auto" style={{ "--sr-duration": "900ms", "--sr-delay": "200ms" } as React.CSSProperties}>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F45B1A]/10 border border-[#F45B1A]/20 text-xs font-geom text-[#F45B1A] font-semibold">
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>KONSULTASI GRATIS</span>
-                </div>
-
-                <h3 className="font-geom font-bold text-xl text-[#F7F1EB] leading-snug">
-                  {isArticle07
-                    ? "Mau Berkonsultasi Solusi Website, AI, atau Sistem Bisnismu?"
-                    : isArticle06
-                    ? "Ingin Mengintegrasikan Solusi AI & Automasi ke Bisnis Anda?"
-                    : isArticle05
-                    ? "Ingin Mengintegrasikan Solusi AI ke Bisnis Anda?"
-                    : isArticle04
-                    ? "Mau Bisnismu Siap Dikenal & Direkomendasikan AI?"
-                    : isArticle03
-                    ? "Mau Punya Rumah Digital Sendiri untuk Bisnismu?"
-                    : isArticle02
-                    ? "Website Bisnismu Masih Sepi Pengunjung?"
-                    : "Mau Membangun Website untuk Bisnismu?"}
-                </h3>
-
-                <p className="font-outfit text-xs sm:text-sm text-[#A99A90] leading-relaxed">
-                  {isArticle07
-                    ? "Paham Digital Agency siap menjadi partner digital bisnismu di Aceh melalui website profesional, aplikasi web, AI customer service, dan automasi sistem."
-                    : isArticle06
-                    ? "Paham Digital Agency membantu bisnis merancang website modern, sistem automasi alur kerja, dan integrasi AI cerdas yang cepat, aman, dan efisien."
-                    : isArticle05
-                    ? "Paham Digital Agency membantu bisnis merancang website profesional, sistem automasi alur kerja, dan integrasi kecerdasan buatan terapan yang aman dan teruji."
-                    : isArticle04
-                    ? "Paham Digital Agency membantu bisnis membangun website profesional berarsitektur semantik yang siap dipahami Google dan sistem pencarian AI generasi baru."
-                    : isArticle03
-                    ? "Paham Digital Agency membantu UMKM membangun website profesional yang siap ditemukan di Google dan sistem pencarian AI, bukan sekadar ramai saat viral."
-                    : isArticle02
-                    ? "Paham Digital Agency membantu bisnismu membangun website profesional yang cepat, ramah mobile, dan terstruktur rapi untuk mempermudah Google Search mengenali bisnis Anda."
-                    : "Paham Digital Agency siap membantu bisnis membangun kehadiran digital melalui website profesional, web application, AI Customer Service, dan automasi bisnis."}
-                </p>
-
-                <p className="font-geom font-bold text-xs uppercase tracking-wider text-[#F45B1A]">
-                  Paham Bisnisnya, Otomatiskan Sistemnya.
-                </p>
-
-                <a
-                  href={waConsultUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-[#F45B1A] hover:bg-[#FF6A2A] text-white font-outfit font-bold text-sm transition-all shadow-lg shadow-[#F45B1A]/30 active:scale-95"
-                >
-                  <span>Diskusikan Proyek</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
-
-            </aside>
 
           </div>
-        </div>
-
+          <div className="mx-auto max-w-6xl">
+            <ArticleFooter post={post} />
+          </div>
+        </div>}
       </article>
     </>
   );

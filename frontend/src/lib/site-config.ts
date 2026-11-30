@@ -4,6 +4,7 @@
 
 export const SITE_CONFIG = {
   name: "Paham Digital Agency",
+  url: "https://pahamdigital.online",
   tagline: "Paham Bisnisnya, Otomatiskan Sistemnya.",
   shortDescription:
     "Kami membantu bisnis membangun kehadiran digital yang lebih profesional melalui website, web application, AI, dan automasi bisnis.",
@@ -227,7 +228,139 @@ export const BLOG_CATEGORIES = [
   "Bisnis Digital",
 ];
 
-export const BLOG_POSTS = [
+const NEON_TITLE = "Google Memang Nggak Pernah Bisa Diam! Kenalan dengan Gemini 4 Neon, Penyeimbang di Keluarga Gemini 4";
+const NEON_SUBTITLE = "Setelah Carbon dan Hydrogen, Google memperkenalkan Gemini 4 Neon. Kenali perannya lewat analogi seorang spesialis operasional, lalu lihat bagaimana ia bekerja, berapa biaya API-nya, dan kapan ia layak dipilih.";
+
+export const AI_CUSTOMER_SERVICE_UMKM_SLUG = "ai-customer-service-umkm-aceh-indonesia";
+export const MENOLAK_LUPA_GAZA_SLUG = "menolak-lupa-gaza-al-aqsa";
+export const WEB_APPLICATION_SLUG = "apa-itu-web-aplikasi";
+const WEB_APPLICATION_TITLE = "Apa Itu Web Aplikasi? Dari Pesan Kebab sampai Absen Sekolah";
+const WEB_APPLICATION_DESCRIPTION = "Kenali apa itu web aplikasi lewat analogi kedai kebab, lengkap dengan contoh kasir, booking, toko online, absensi, dan desain tiap jenisnya.";
+const GAZA_TITLE = "Menolak Lupa: Luka Gaza dan Arti Menjadi Satu Tubuh";
+const GAZA_DESCRIPTION = "Warga sipil di Gaza dan Papua membutuhkan bantuan kita. Yuk, mulai dengan mendengar cerita mereka dan cari cara untuk ikut membantu.";
+const UMKM_AI_TITLE = "Kenapa UMKM di Aceh dan Indonesia Perlu AI Customer Service? Biar Chat Dibalas dan Pesanan Nggak Terlewat";
+const UMKM_AI_DESCRIPTION = "Pelajari cara UMKM di Aceh memakai AI customer service dan n8n untuk membalas chat, mencatat pesanan, serta memahami biaya token dan API.";
+
+const blogPosts = [
+  {
+    id: WEB_APPLICATION_SLUG,
+    articleNumber: "11",
+    series: "PAHAM DIGITAL - DIGITAL KNOWLEDGE",
+    title: WEB_APPLICATION_TITLE,
+    h1: WEB_APPLICATION_TITLE,
+    slug: WEB_APPLICATION_SLUG,
+    category: "Website & Technology",
+    excerpt: WEB_APPLICATION_DESCRIPTION,
+    draftedAt: "2026-11-30",
+    publishedAt: "2026-11-30",
+    readingTime: Math.ceil(1041 / 220),
+    coverImage: "/images/blog/apa-itu-web-aplikasi-cover.webp",
+    coverImageSmall: "/images/blog/apa-itu-web-aplikasi-cover-640.webp",
+    coverAlt: "Ponsel yang menampilkan halaman pesan kebab di samping kemasan makanan pada meja kedai.",
+    author: "Kholid Yagha",
+    authorRole: "Founder Paham Digital Agency",
+    publisher: "Paham Digital Agency",
+    featured: false,
+    seoTitle: "Apa Itu Web Aplikasi? Jenis, Contoh & Desainnya",
+    primaryKeyword: "apa itu web aplikasi",
+    additionalKeywords: [
+      "aplikasi web",
+      "web app",
+      "contoh aplikasi web",
+      "jenis web aplikasi",
+      "desain web aplikasi",
+      "perbedaan website dan web aplikasi",
+    ],
+    metaDescription: WEB_APPLICATION_DESCRIPTION,
+  },
+  {
+    id: MENOLAK_LUPA_GAZA_SLUG,
+    articleNumber: "10",
+    series: "PAHAM DIGITAL — KEPEDULIAN",
+    title: GAZA_TITLE,
+    h1: GAZA_TITLE,
+    slug: MENOLAK_LUPA_GAZA_SLUG,
+    shareHook: "Warga sipil di Gaza dan Papua butuh bantuan kita. Kita bisa mulai dengan mendengar cerita mereka dan mencari cara untuk ikut membantu.",
+    category: "Kepedulian",
+    excerpt: GAZA_DESCRIPTION,
+    draftedAt: "2026-11-24",
+    publishedAt: "2026-11-24",
+    readingTime: Math.ceil(1508 / 220),
+    coverImage: "/images/blog/menolak-lupa-gaza-al-aqsa-cover.webp",
+    socialImage: "/images/blog/menolak-lupa-gaza-al-aqsa-social.jpg",
+    coverAlt: "Kursi kayu kosong di dekat jendela dengan sehelai daun kering di ambangnya.",
+    author: "Kholid Yagha",
+    authorRole: "Founder Paham Digital Agency",
+    publisher: "Paham Digital Agency",
+    featured: true,
+    seoTitle: "Menolak Lupa Gaza: Arti Menjadi Satu Tubuh | Paham Digital Agency",
+    primaryKeyword: "Menolak Lupa Gaza",
+    additionalKeywords: ["Palestina dan Al-Aqsa"],
+    metaDescription: "Opini Kholid Yagha tentang Gaza, Papua, dan sekat kepedulian, dari hadis satu tubuh dan sejarah Al-Aqsa hingga perlindungan warga sipil.",
+    ogTitle: GAZA_TITLE,
+    ogDescription: "Mengapa kepedulian bisa berhenti di batas negara? Opini tentang Gaza, Papua, persaudaraan umat, dan perlindungan warga sipil.",
+  },
+  {
+    id: AI_CUSTOMER_SERVICE_UMKM_SLUG,
+    articleNumber: "09",
+    series: "PAHAM DIGITAL — DIGITAL KNOWLEDGE",
+    title: UMKM_AI_TITLE,
+    h1: UMKM_AI_TITLE,
+    slug: AI_CUSTOMER_SERVICE_UMKM_SLUG,
+    shareHook: "Chat pelanggan masuk pas toko lagi rame? Yuk, lihat gimana AI bisa bantu balas chat dan catat pesanan.",
+    category: "AI & Automasi",
+    excerpt: UMKM_AI_DESCRIPTION,
+    draftedAt: "2026-11-24",
+    publishedAt: "2026-11-24",
+    readingTime: 8,
+    coverImage: "/images/blog/ai-customer-service-umkm-aceh-indonesia-cover.webp",
+    coverAlt: "Ponsel dengan pesan pelanggan di samping kotak pesanan di kedai kebab yang sedang ramai.",
+    author: "Kholid Yagha",
+    authorRole: "Founder Paham Digital Agency",
+    publisher: "Paham Digital Agency",
+    featured: true,
+    seoTitle: "Kenapa UMKM Perlu AI Customer Service? | Paham Digital Agency",
+    primaryKeyword: "AI customer service untuk UMKM",
+    additionalKeywords: ["AI customer service UMKM Aceh", "automasi WhatsApp UMKM", "biaya token AI", "API model AI", "n8n untuk customer service"],
+    metaDescription: UMKM_AI_DESCRIPTION,
+    ogTitle: UMKM_AI_TITLE,
+    ogDescription: UMKM_AI_DESCRIPTION,
+  },
+  {
+    id: "apa-itu-gemini-4-neon",
+    articleNumber: "08",
+    series: "PAHAM DIGITAL — DIGITAL KNOWLEDGE",
+    title: NEON_TITLE,
+    h1: NEON_TITLE,
+    subtitle: NEON_SUBTITLE,
+    slug: "apa-itu-gemini-4-neon",
+    shareHook: "Carbon buat kasus berat, Hydrogen buat kerja cepat. Terus, Neon cocok buat kerjaan yang kayak gimana?",
+    category: "Teknologi AI",
+    excerpt: NEON_SUBTITLE,
+    publishedAt: "2026-11-22",
+    readingTime: 8,
+    coverImage: "/images/blog/apa-itu-gemini-4-neon-cover.webp",
+    coverAlt: "Tabung bercahaya oranye pada cover editorial Gemini 4 Neon",
+    author: "Kholid Yagha",
+    authorRole: "Founder Paham Digital Agency",
+    featured: true,
+    seoTitle: "Gemini 4 Neon: Model AI Google untuk Coding dan Analisis Kompleks",
+    primaryKeyword: "Gemini 4 Neon",
+    additionalKeywords: [
+      "apa itu Gemini 4 Neon",
+      "Google Gemini 4 Neon",
+      "Gemini 4 Neon vs Carbon",
+      "Gemini 4 Neon vs Hydrogen",
+      "kemampuan Gemini 4 Neon",
+      "Gemini 4 Neon untuk coding",
+      "harga API Gemini 4 Neon",
+      "Gemini 4 Neon context window",
+      "model AI Google terbaru 2026",
+    ],
+    metaDescription: "Kenali Gemini 4 Neon, perbedaannya dengan Carbon dan Hydrogen, kemampuan coding dan analisis, hasil benchmark, harga API, dan cara mencobanya.",
+    ogTitle: "Google Memang Nggak Pernah Bisa Diam! Kenalan dengan Gemini 4 Neon",
+    ogDescription: "Kenali Gemini 4 Neon, model AI Google yang menyeimbangkan kedalaman analisis dan efisiensi untuk coding serta pekerjaan kompleks.",
+  },
   {
     id: "apa-itu-paham-digital-agency",
     articleNumber: "07",
@@ -238,6 +371,7 @@ export const BLOG_POSTS = [
     subtitle:
       "Paham Digital Agency adalah digital agency asal Meulaboh, Aceh Barat, yang didirikan Kholid Yagha pada Juli 2026 ketika masih berusia 14 tahun. PDA berfokus membantu bisnis dan UMKM melalui pengembangan website, Web Application, AI Agent, AI Customer Service, otomatisasi bisnis, SEO, dan GEO.",
     slug: "apa-itu-paham-digital-agency",
+    shareHook: "Penasaran apa yang kami kerjain di balik website, AI, dan automasi bisnis? Yuk, kenalan.",
     category: "Profil Digital Agency",
     excerpt:
       "Paham Digital Agency adalah digital agency asal Meulaboh, Aceh Barat, yang didirikan Kholid Yagha pada Juli 2026 ketika masih berusia 14 tahun. PDA berfokus membantu bisnis dan UMKM melalui pengembangan website, Web Application, AI Agent, AI Customer Service, otomatisasi bisnis, SEO, dan GEO.",
@@ -278,6 +412,7 @@ export const BLOG_POSTS = [
     subtitle:
       "Google baru saja memperkenalkan Gemini 4 Hydrogen, model AI yang berfokus pada kecepatan dan efisiensi untuk coding sehari-hari serta agentic workflow. Kenali hubungan Hydrogen, Carbon, dan Argon, teknologi Orchestrator, benchmark, demonstrasi game 3D, hingga biaya API-nya.",
     slug: "apa-itu-gemini-4-hydrogen",
+    shareHook: "Kerjaan harian numpuk dan butuh respons cepat? Kenalan sama Gemini 4 Hydrogen.",
     category: "Teknologi AI",
     excerpt:
       "Google baru saja memperkenalkan Gemini 4 Hydrogen, model AI yang berfokus pada kecepatan dan efisiensi untuk coding sehari-hari serta agentic workflow. Kenali hubungan Hydrogen, Carbon, dan Argon, teknologi Orchestrator, benchmark, demonstrasi game 3D, hingga biaya API-nya.",
@@ -319,14 +454,14 @@ export const BLOG_POSTS = [
     subtitle:
       "Mengenal perbedaan Gemini 4 Argon dan Carbon, serta bagaimana AI generasi baru menangani coding, agentic workflow, cybersecurity, dan proyek yang membutuhkan penalaran mendalam.",
     slug: "apa-itu-gemini-4-carbon",
+    shareHook: "Pernah punya bug yang makin ditelusuri malah makin banyak cabangnya? Kenalan sama Gemini 4 Carbon.",
     category: "AI & Technology",
     excerpt:
       "Mengenal perbedaan Gemini 4 Argon dan Carbon, serta bagaimana AI generasi baru menangani coding, agentic workflow, cybersecurity, dan proyek yang membutuhkan penalaran mendalam.",
     publishedAt: "2026-11-14",
     readingTime: 27,
-    coverImage: "/images/blog/gemini-4-carbon-article-05.png",
-    coverAlt:
-      "Poster edukasi Paham Digital Agency tentang Gemini 4 Argon dan Gemini 4 Carbon untuk coding, cybersecurity, agentic workflow, dan pengembangan 3D.",
+    coverImage: "/images/blog/apa-itu-gemini-4-carbon-cover.webp",
+    coverAlt: "Cetakan kode dengan catatan pensil di samping laptop",
     author: "Kholid Yagha",
     authorRole: "Founder Paham Digital Agency",
     featured: false,
@@ -360,14 +495,14 @@ export const BLOG_POSTS = [
     subtitle:
       "Pahami apa itu GEO (Generative Engine Optimization), cara kerja sistem AI menemukan informasi bisnis, serta panduan praktis agar website mudah dibaca dan direkomendasikan AI.",
     slug: "apa-itu-geo",
+    shareHook: "Kalau calon pelanggan tanya ke AI, kira-kira bisnis kamu bakal ikut disebut nggak?",
     category: "Teknologi Digital & AI",
     excerpt:
       "Dunia pencarian sedang berubah dari daftar tautan menjadi jawaban AI. Pahami apa itu GEO, cara kerja AI mengenali bisnis melalui analogi Pak RT, dan langkah praktis agar website bisnismu mudah dipahami sistem AI.",
     publishedAt: "2026-11-13",
     readingTime: 11,
     coverImage: "/images/blog/apa-itu-geo-cover.webp",
-    coverAlt:
-      "Ilustrasi diorama 3D miniatur komplek perumahan analogi Pak RT dan Tetangga Baru untuk memahami konsep Generative Engine Optimization (GEO) dan AI Search.",
+    coverAlt: "Jawaban AI dengan kutipan dan daftar sumber di layar laptop",
     author: "Kholid Yagha",
     authorRole: "Founder Paham Digital Agency",
     featured: true,
@@ -399,14 +534,14 @@ export const BLOG_POSTS = [
     subtitle:
       "Kenapa bisnis perlu website meskipun sudah punya media sosial? Kenali manfaat website untuk UMKM, Google Search, dan AI melalui analogi sederhana.",
     slug: "kenapa-bisnis-perlu-website",
+    shareHook: "Udah jualan di medsos, masih perlu website sendiri? Coba lihat apa yang bisa kamu lakukan dengan keduanya.",
     category: "Website & Technology",
     excerpt:
       "Kenapa bisnis perlu website meskipun sudah punya media sosial? Kenali manfaat website untuk UMKM, Google Search, dan AI melalui analogi sederhana.",
     publishedAt: "2026-11-08",
     readingTime: 10,
     coverImage: "/images/blog/kenapa-bisnis-perlu-website-cover.webp",
-    coverAlt:
-      "Ilustrasi lingkungan bisnis, media sosial, dan toko digital sebagai gambaran pentingnya website untuk bisnis.",
+    coverAlt: "Situs kedai kopi tampil di laptop di dalam kedai",
     author: "Kholid Yagha",
     authorRole: "Founder Paham Digital Agency",
     featured: true,
@@ -438,14 +573,14 @@ export const BLOG_POSTS = [
     subtitle:
       "Website sudah online tetapi belum ditemukan pelanggan? Pelajari cara agar website muncul di Google, memahami SEO, Googlebot, dan indexing.",
     slug: "apa-itu-seo-website-sepi-pengunjung",
+    shareHook: "Website udah online tapi pengunjung masih sepi? Mulai dari cara bikin situsmu lebih gampang ditemukan di Google.",
     category: "SEO & Digital Marketing",
     excerpt:
       "Website sudah online tetapi belum ditemukan pelanggan? Pelajari cara agar website muncul di Google, memahami SEO, Googlebot, dan indexing.",
     publishedAt: "2026-11-04",
     readingTime: 9,
-    coverImage: "/images/blog/apa-itu-seo-website-sepi-pengunjung-cover.jpg",
-    coverAlt:
-      "Ilustrasi analogi Pak RT dan perumahan untuk memahami cara kerja Google Search, Googlebot, Google Index, dan SEO website",
+    coverImage: "/images/blog/apa-itu-seo-website-sepi-pengunjung-cover.webp",
+    coverAlt: "Hasil pencarian di monitor dan grafik trafik di layar sebelahnya",
     author: "Kholid Yagha",
     authorRole: "Founder Paham Digital Agency",
     featured: false,
@@ -477,13 +612,14 @@ export const BLOG_POSTS = [
     subtitle:
       "Masih bingung apa beda antara hosting dan domain? Kenali fungsi, cara kerja, dan perbedaannya melalui analogi rumah yang mudah dipahami.",
     slug: "domain-vs-hosting",
+    shareHook: "Domain dan hosting sering dibeli barengan. Tapi, mana yang jadi alamat dan mana yang nyimpen isi website?",
     category: "Website & Technology",
     excerpt:
       "Masih bingung apa beda antara hosting dan domain? Kenali fungsi, cara kerja, dan perbedaannya melalui analogi rumah yang mudah dipahami.",
     publishedAt: "2026-11-03",
     readingTime: 7,
-    coverImage: "/images/blog/domain-vs-hosting-cover.jpg",
-    coverAlt: "Ilustrasi analogi rumah untuk memahami perbedaan domain dan hosting website",
+    coverImage: "/images/blog/domain-vs-hosting-cover.webp",
+    coverAlt: "Laptop dengan alamat example.com di samping server fisik",
     author: "Kholid Yagha",
     authorRole: "Founder Paham Digital Agency",
     featured: false,
@@ -506,4 +642,8 @@ export const BLOG_POSTS = [
       "Masih bingung apa beda antara hosting dan domain? Kenali fungsi, cara kerja, dan perbedaannya melalui analogi rumah yang mudah dipahami.",
   },
 ];
+
+const showBlogDrafts = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_BLOG_DRAFTS === "1";
+
+export const BLOG_POSTS = blogPosts.filter((post) => post.publishedAt || showBlogDrafts);
 

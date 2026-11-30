@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ListFilter, ChevronDown, ChevronUp } from "lucide-react";
 
 export interface TOCItem {
@@ -52,8 +52,14 @@ function formatTwoDigitNumber(num?: string, fallbackIndex?: number): string {
   return num;
 }
 
+function subscribeToHash(callback: () => void) {
+  window.addEventListener("hashchange", callback);
+  return () => window.removeEventListener("hashchange", callback);
+}
+
 export default function TableOfContents({ items }: TableOfContentsProps) {
   const [isOpenMobile, setIsOpenMobile] = useState(false);
+  const activeHash = useSyncExternalStore(subscribeToHash, () => window.location.hash, () => "");
   const activeItems = items && items.length > 0 ? items : DEFAULT_TOC_ITEMS;
 
   return (
@@ -87,18 +93,20 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
           {activeItems.map((item, idx) => {
             const displayNum = formatTwoDigitNumber(item.number, idx);
             const cleanTitle = stripNumberPrefix(item.title);
+            const isActive = activeHash === `#${item.id}`;
 
             return (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={() => setIsOpenMobile(false)}
-                  className="group flex items-start gap-2.5 text-[#A99A90] hover:text-[#F7F1EB] transition-colors py-1 leading-snug"
+                  className="group flex items-start gap-2.5 text-[#A99A90] hover:text-[#F7F1EB] transition-colors py-1 leading-snug focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F45B1A]"
                 >
                   <span className="font-geom font-bold text-[#F45B1A] shrink-0 opacity-90 group-hover:opacity-100 min-w-[1.4rem] text-left">
                     {displayNum}
                   </span>
-                  <span className="flex-1 group-hover:translate-x-0.5 transition-transform text-[#D5CBC3] group-hover:text-[#F7F1EB]">
+                  <span className={`flex-1 motion-safe:group-hover:translate-x-0.5 motion-safe:transition-transform ${isActive ? "font-semibold text-[#F45B1A]" : "text-[#D5CBC3] group-hover:text-[#F7F1EB]"}`}>
                     {cleanTitle}
                   </span>
                 </a>

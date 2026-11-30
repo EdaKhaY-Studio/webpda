@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from "@/lib/site-config";
+import { compareBlogPostDates } from "@/lib/blog-article";
 import type { Metadata } from "next";
 import { BlogArchiveView } from "@/components/blog/BlogArchiveView";
 
@@ -32,10 +33,7 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   // Sort articles by publication date, newest first (Standard PDA Rule)
-  const sortedPosts = [...BLOG_POSTS].sort(
-    (a, b) =>
-      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
+  const sortedPosts = [...BLOG_POSTS].sort(compareBlogPostDates);
 
   return (
     <main className="bg-[#0B0807] bg-grid-texture min-h-screen text-[#F7F1EB] font-outfit pt-32 pb-24">

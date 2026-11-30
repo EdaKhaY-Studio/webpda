@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { BLOG_POSTS } from "@/lib/site-config";
+import { compareBlogPostDates } from "@/lib/blog-article";
 import {
   ChevronLeft,
   ChevronRight,
@@ -22,6 +23,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("id-ID", {
+    timeZone: "Asia/Jakarta",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -98,10 +100,7 @@ export default function BlogPreviewSection() {
   });
 
   // Sort articles newest first
-  const articles = [...BLOG_POSTS].sort(
-    (a, b) =>
-      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
+  const articles = [...BLOG_POSTS].sort(compareBlogPostDates);
   const total = articles.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -426,7 +425,7 @@ export default function BlogPreviewSection() {
 
                         {/* Publication Date & Author */}
                         <div className="flex items-center gap-2 text-xs text-[#A99A90] font-outfit mb-2.5">
-                          <span>{formatDate(post.publishedAt)}</span>
+                          <span>{post.publishedAt ? formatDate(post.publishedAt) : "Menunggu jadwal tayang"}</span>
                           <span>·</span>
                           <span className="text-[#F7F1EB]">
                             Penulis: {post.author}

@@ -190,7 +190,7 @@ export default function HeroSection() {
     <section
       ref={containerRef}
       aria-labelledby="hero-title"
-      className="relative min-h-[100svh] flex flex-col justify-center pt-20 pb-8 sm:pt-24 sm:pb-10 md:pt-[76px] md:pb-6 lg:pt-[82px] lg:pb-6 bg-[#0B0807] bg-grid-texture"
+      className="relative min-h-[calc(100svh-68px)] sm:min-h-[calc(100svh-72px)] md:min-h-[calc(100svh-72px)] lg:min-h-[100svh] flex flex-col justify-start lg:justify-center pb-8 sm:pb-10 md:pb-12 lg:pb-6 bg-transparent"
     >
       {/* Controlled decorative background container (prevents clipping the mascot while stopping page overflow) */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none -z-0">
@@ -198,16 +198,16 @@ export default function HeroSection() {
         <div className="absolute -top-24 -left-24 w-[340px] h-[340px] rounded-full bg-[#F45B1A]/8 blur-3xl" />
       </div>
 
-      <div className="max-w-[1320px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 my-auto">
+      <div className="max-w-[1320px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 pt-4 sm:pt-4 md:pt-4 lg:pt-[82px] lg:my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           
           {/* ── LEFT COLUMN (Content Stage ~54%) ──────────────────────── */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left z-10">
+          <div className="w-full max-w-[860px] mx-auto flex flex-col items-start md:items-center text-left md:text-center z-10 lg:col-span-7 lg:items-start lg:text-left lg:mx-0">
             
-            {/* Eyebrow Label (Spaced 42–56px from integrated navbar bottom) */}
+            {/* Eyebrow Label (Spaced 14–20px from integrated navbar bottom) */}
             <div
               ref={eyebrowRef}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 mb-3 sm:mb-4"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 mb-3 sm:mb-4 md:mx-auto lg:mx-0"
             >
               <span className="w-2 h-2 rounded-full bg-[#F45B1A] shadow-[0_0_8px_#F45B1A]" />
               <span className="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#F7F1EB]">
@@ -219,15 +219,15 @@ export default function HeroSection() {
             <h1
               id="hero-title"
               ref={headlineContainerRef}
-              className="w-full"
+              className="w-full flex flex-col items-start md:items-center lg:items-start"
             >
               <HeroHeadlineTypewriter />
             </h1>
 
-            {/* Supporting Copy (Limited to 520–560px for optimal line-length and fold safety) */}
+            {/* Supporting Copy (Justified on tablet, limited to 680px for optimal reading) */}
             <p
               ref={descRef}
-              className="mt-4 sm:mt-5 text-[14px] sm:text-[15px] lg:text-[16px] text-[#A99A90] font-normal leading-relaxed max-w-[540px]"
+              className="mt-4 sm:mt-5 text-[14px] sm:text-[15px] lg:text-[16px] text-[#A99A90] font-normal leading-relaxed text-left md:text-justify lg:text-left max-w-[540px] md:max-w-[680px] lg:max-w-[540px] md:mx-auto lg:mx-0"
               style={{ fontFamily: "var(--font-body)" }}
             >
               Kami membantu bisnis dan UMKM di Aceh berkembang melalui jasa pembuatan website profesional, web application, AI customer service humanis, dan sistem automasi yang bekerja lebih cerdas.
@@ -236,7 +236,7 @@ export default function HeroSection() {
             {/* Two Action CTAs (Directly beneath description, guaranteed above the fold) */}
             <div
               ref={ctaRef}
-              className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto"
+              className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-start md:justify-center lg:justify-start gap-3.5 w-full sm:w-auto md:mx-auto lg:mx-0"
             >
               {/* Primary CTA */}
               <a
@@ -268,10 +268,10 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* ── RIGHT COLUMN (Clean Mascot Stage ~46% — No Overlapping Badges) ── */}
+          {/* ── RIGHT COLUMN (Clean Mascot Stage ~46% — Balanced on Tablet & Desktop) ── */}
           <div
             ref={stageContainerRef}
-            className="lg:col-span-5 relative flex items-center justify-center lg:justify-end mt-4 lg:mt-0"
+            className="w-full relative flex items-center justify-center lg:justify-end mt-6 md:mt-8 lg:mt-0 lg:col-span-5"
             style={{ perspective: "1000px" }}
           >
             {/* Signature Orange Glow Circle Behind Character (Inverse Parallax) */}
@@ -295,7 +295,7 @@ export default function HeroSection() {
             {/* 3D Perspective Mascot Wrapper (Complete Character: Laptop, Tail, Shoes 100% visible) */}
             <div
               ref={mascotWrapperRef}
-              className="relative z-10 w-full max-w-[280px] sm:max-w-[360px] md:max-w-[420px] lg:max-w-[480px] xl:max-w-[530px] flex items-center justify-center will-change-transform"
+              className="relative z-10 w-full max-w-[280px] sm:max-w-[340px] md:max-w-[380px] lg:max-w-[480px] xl:max-w-[530px] flex items-center justify-center will-change-transform"
               style={{
                 transformStyle: "preserve-3d",
               }}
@@ -310,8 +310,8 @@ export default function HeroSection() {
                   width={819}
                   height={1024}
                   priority
-                  className="w-auto max-w-full h-[clamp(300px,58svh,520px)] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] filter select-none pointer-events-none"
-                  sizes="(max-width: 640px) 280px, (max-width: 1024px) 420px, 520px"
+                  className="w-auto max-w-full h-[clamp(260px,38svh,380px)] lg:h-[clamp(300px,58svh,520px)] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] filter select-none pointer-events-none"
+                  sizes="(max-width: 640px) 280px, (max-width: 1024px) 380px, 520px"
                 />
               </div>
             </div>

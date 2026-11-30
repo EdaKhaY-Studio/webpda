@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { compareBlogPostDates } from "@/lib/blog-article";
 import {
   ArchiveArticleCard,
   type BlogPostItem,
@@ -10,7 +11,6 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
   BookOpen,
 } from "lucide-react";
 
@@ -18,12 +18,14 @@ interface BlogArchiveViewProps {
   initialPosts: BlogPostItem[];
 }
 
-const ARTICLES_PER_PAGE = 12;
+// Exactly 3 columns × 2 rows = 6 articles per slide/page
+const ARTICLES_PER_PAGE = 6;
 
 export function BlogArchiveView({ initialPosts }: BlogArchiveViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
 
   // Extract unique categories from real data
   const categories = useMemo(() => {
@@ -48,17 +50,14 @@ export function BlogArchiveView({ initialPosts }: BlogArchiveViewProps) {
           post.author.toLowerCase().includes(query);
         return matchesCategory && matchesQuery;
       })
-      .sort(
-        (a, b) =>
-          new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-      );
+      .sort(compareBlogPostDates);
   }, [initialPosts, selectedCategory, searchQuery]);
 
   // Calculate pagination
   const totalArticles = filteredArticles.length;
   const totalPages = Math.max(1, Math.ceil(totalArticles / ARTICLES_PER_PAGE));
 
-  // Current page items (max 12)
+  // Current slide items (max 6 articles)
   const currentArticles = useMemo(() => {
     const start = (currentPage - 1) * ARTICLES_PER_PAGE;
     return filteredArticles.slice(start, start + ARTICLES_PER_PAGE);
@@ -80,13 +79,25 @@ export function BlogArchiveView({ initialPosts }: BlogArchiveViewProps) {
   };
 
   const handlePageChange = (newPage: number) => {
-    if (newPage < 1 || newPage > totalPages) return;
+    if (newPage < 1 || newPage > totalPages || newPage === currentPage) return;
+
+    // Smooth transition between slides
+    setIsTransitioning(true);
     setCurrentPage(newPage);
+
     const gridEl = document.getElementById("archive-grid-anchor");
     if (gridEl) {
       gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+
+    setTimeout(() => {
+      setIsTransitioning(false);
+    }, 280);
   };
+
+  // Range calculation for current slide (e.g. 1-6 or 7-7)
+  const startIndex = totalArticles > 0 ? (currentPage - 1) * ARTICLES_PER_PAGE + 1 : 0;
+  const endIndex = Math.min(currentPage * ARTICLES_PER_PAGE, totalArticles);
 
   return (
     <div className="container-site">
@@ -166,28 +177,36 @@ export function BlogArchiveView({ initialPosts }: BlogArchiveViewProps) {
           </div>
         </div>
 
-        {/* Results Metadata Bar */}
-        <div className="flex items-center justify-between text-xs text-[#A99A90] font-outfit px-1">
+        {/* Results & Slide Metadata Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#A99A90] font-outfit px-1">
           <div className="flex items-center gap-2">
             <span className="font-geom font-bold uppercase tracking-wider text-[#F45B1A]">
-              ARSIP ARTIKEL
+              DAFTAR ARTIKEL
             </span>
             <span>·</span>
             <span>
-              Menampilkan {currentArticles.length} dari {totalArticles} artikel
+              Menampilkan {startIndex}–{endIndex} dari {totalArticles} artikel
             </span>
           </div>
+
           {totalPages > 1 && (
-            <span className="hidden sm:inline">
-              Halaman {currentPage} dari {totalPages}
-            </span>
+            <div className="flex items-center gap-2 text-[#D5CBC3] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F45B1A]" />
+              <span>
+                Slide {currentPage} dari {totalPages}
+              </span>
+            </div>
           )}
         </div>
       </div>
 
-      {/* ── 03. PERMANENT 4-COLUMN × 3-ROW GRID (12 MAX) ────────────────── */}
+      {/* ── 03. PERMANENT 3-COLUMN × 2-ROW GRID (6 MAX PER SLIDE) ──────── */}
       {currentArticles.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-14">
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-stretch mb-14 transition-opacity duration-300 ${
+            isTransitioning ? "opacity-30" : "opacity-100"
+          }`}
+        >
           {currentArticles.map((post) => (
             <ArchiveArticleCard key={post.id} post={post} />
           ))}
@@ -218,22 +237,29 @@ export function BlogArchiveView({ initialPosts }: BlogArchiveViewProps) {
         </div>
       )}
 
-      {/* ── 04. PERMANENT PAGINATION CONTROLS ──────────────────────────── */}
+      {/* ── 04. SLIDE & PAGINATION NAVIGATION CONTROLS ─────────────────── */}
       {totalPages > 1 ? (
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6 border-t border-white/10">
-          <div className="flex items-center gap-2">
-            {/* Previous Button */}
+        <nav
+          aria-label="Navigasi halaman artikel"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8 border-t border-white/10"
+        >
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
+            {/* Tombol Sebelumnya */}
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              aria-label="Halaman sebelumnya"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#17100D] border border-white/10 text-xs font-outfit font-medium text-[#F7F1EB] hover:border-[#F45B1A]/50 hover:text-[#F45B1A] disabled:opacity-40 disabled:pointer-events-none transition-all"
+              aria-label="Pindah ke slide sebelumnya"
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-outfit font-semibold transition-all ${
+                currentPage === 1
+                  ? "bg-[#17100D]/50 border border-white/5 text-[#A99A90]/40 cursor-not-allowed"
+                  : "bg-[#17100D] border border-white/15 text-[#F7F1EB] hover:border-[#F45B1A]/60 hover:text-[#F45B1A] hover:bg-[#21140F] active:scale-95 cursor-pointer shadow-sm"
+              }`}
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Sebelumnya</span>
             </button>
 
-            {/* Page Number Pills */}
+            {/* Tombol Nomor Halaman */}
             <div className="flex items-center gap-1.5">
               {Array.from({ length: totalPages }).map((_, i) => {
                 const pageNum = i + 1;
@@ -242,12 +268,12 @@ export function BlogArchiveView({ initialPosts }: BlogArchiveViewProps) {
                   <button
                     key={pageNum}
                     onClick={() => handlePageChange(pageNum)}
-                    aria-label={`Buka halaman ${pageNum}`}
+                    aria-label={`Buka slide halaman ${pageNum}`}
                     aria-current={isCurrent ? "page" : undefined}
-                    className={`w-9 h-9 rounded-full text-xs font-geom font-bold transition-all ${
+                    className={`w-10 h-10 rounded-full text-xs font-geom font-bold transition-all cursor-pointer ${
                       isCurrent
-                        ? "bg-[#F45B1A] text-white shadow-md shadow-[#F45B1A]/30"
-                        : "bg-[#17100D] border border-white/10 text-[#A99A90] hover:text-white hover:border-[#F45B1A]/40"
+                        ? "bg-[#F45B1A] text-white shadow-md shadow-[#F45B1A]/35 scale-105"
+                        : "bg-[#17100D] border border-white/10 text-[#A99A90] hover:text-white hover:border-[#F45B1A]/50 hover:bg-[#21140F]"
                     }`}
                   >
                     {pageNum}
@@ -256,23 +282,27 @@ export function BlogArchiveView({ initialPosts }: BlogArchiveViewProps) {
               })}
             </div>
 
-            {/* Next Button */}
+            {/* Tombol Berikutnya */}
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              aria-label="Halaman selanjutnya"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#17100D] border border-white/10 text-xs font-outfit font-medium text-[#F7F1EB] hover:border-[#F45B1A]/50 hover:text-[#F45B1A] disabled:opacity-40 disabled:pointer-events-none transition-all"
+              aria-label="Pindah ke slide berikutnya"
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-outfit font-semibold transition-all ${
+                currentPage === totalPages
+                  ? "bg-[#17100D]/50 border border-white/5 text-[#A99A90]/40 cursor-not-allowed"
+                  : "bg-[#17100D] border border-white/15 text-[#F7F1EB] hover:border-[#F45B1A]/60 hover:text-[#F45B1A] hover:bg-[#21140F] active:scale-95 cursor-pointer shadow-sm"
+              }`}
             >
-              <span>Selanjutnya</span>
+              <span>Berikutnya</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
-        </div>
+        </nav>
       ) : (
-        /* Subtle Single Page Indicator */
+        /* Single Slide Status */
         <div className="pt-8 border-t border-white/10 text-center text-xs text-[#A99A90] font-outfit">
           <span className="inline-flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#F45B1A]" />
+            <BookOpen className="w-3.5 h-3.5 text-[#F45B1A] shrink-0" />
             Semua artikel edukasi resmi Paham Digital Agency ditampilkan.
           </span>
         </div>

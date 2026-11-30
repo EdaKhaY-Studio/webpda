@@ -4,7 +4,6 @@ import {
   HelpCircle,
   CheckCircle2,
   ExternalLink,
-  Share2,
   ArrowRight,
   Bot,
   BookOpen,
@@ -22,11 +21,7 @@ import {
   ListChecks,
 } from "lucide-react";
 
-interface Props {
-  waShareUrl: string;
-}
-
-export default function ArticleSeoWebsiteSepi({ waShareUrl }: Props) {
+export default function ArticleSeoWebsiteSepi() {
   return (
     <div className="space-y-12">
       {/* ── SINOPSIS ARTIKEL ─────────────────────────────────── */}
@@ -930,71 +925,6 @@ export default function ArticleSeoWebsiteSepi({ waShareUrl }: Props) {
           </li>
         </ul>
       </section>
-
-      {/* ── RELATED ARTICLES: SEQUENCE 01 & 03 ──────────────── */}
-      <section aria-label="Artikel Terkait" className="p-6 sm:p-8 rounded-2xl bg-[#17100D] border border-white/10 space-y-5">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-geom uppercase tracking-widest text-[#F45B1A] font-bold">
-            ARTIKEL TERKAIT LAINNYA
-          </span>
-          <Link
-            href="/blog/"
-            className="text-xs font-outfit text-[#A99A90] hover:text-[#F7F1EB] transition-colors"
-          >
-            Lihat Semua Koleksi →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* Related Card 1 */}
-          <Link
-            href="/blog/domain-vs-hosting/"
-            className="p-4 sm:p-5 rounded-xl bg-[#140E0B] border border-white/10 hover:border-[#F45B1A]/40 transition-all group block no-underline"
-          >
-            <span className="text-[10px] font-geom text-[#F45B1A] uppercase tracking-wider font-bold block mb-1">
-              ARTIKEL 01 · WEBSITE &amp; TECHNOLOGY
-            </span>
-            <h4 className="font-geom font-bold text-sm sm:text-base text-[#F7F1EB] group-hover:text-[#F45B1A] transition-colors line-clamp-2 mb-2">
-              Apa Beda Hosting dan Domain? Kenali Fungsi dan Perbedaannya
-            </h4>
-            <p className="font-outfit text-xs text-[#A99A90] line-clamp-2">
-              Masih bingung apa beda antara hosting dan domain? Kenali fungsi, cara kerja, dan perbedaannya melalui analogi rumah yang mudah dipahami.
-            </p>
-          </Link>
-
-          {/* Related Card 2 */}
-          <Link
-            href="/blog/kenapa-bisnis-perlu-website/"
-            className="p-4 sm:p-5 rounded-xl bg-[#140E0B] border border-white/10 hover:border-[#F45B1A]/40 transition-all group block no-underline"
-          >
-            <span className="text-[10px] font-geom text-[#F45B1A] uppercase tracking-wider font-bold block mb-1">
-              ARTIKEL 03 · WEBSITE &amp; TECHNOLOGY
-            </span>
-            <h4 className="font-geom font-bold text-sm sm:text-base text-[#F7F1EB] group-hover:text-[#F45B1A] transition-colors line-clamp-2 mb-2">
-              Kenapa Bisnis Perlu Website? Manfaatnya untuk UMKM di Era AI
-            </h4>
-            <p className="font-outfit text-xs text-[#A99A90] line-clamp-2">
-              Kenapa bisnis perlu website meski sudah punya media sosial? Kenali manfaat website untuk UMKM, Google Search, dan AI melalui analogi sederhana.
-            </p>
-          </Link>
-        </div>
-      </section>
-
-      {/* ── SHARE BUTTON ────────────────────────────────────── */}
-      <div className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/10">
-        <span className="text-sm font-geom text-[#F7F1EB]">
-          Merasa artikel ini bermanfaat untuk orang lain?
-        </span>
-        <a
-          href={waShareUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#16A34A] hover:bg-[#15803d] text-white text-xs font-bold font-outfit transition-all shadow-md shadow-[#16A34A]/25"
-        >
-          <Share2 className="w-3.5 h-3.5" />
-          <span>Bagikan ke WhatsApp</span>
-        </a>
-      </div>
     </div>
   );
 }

@@ -96,7 +96,7 @@ export default function HeroHeadlineTypewriter() {
   if (reducedMotion) {
     return (
       <div
-        className="font-display font-extrabold uppercase tracking-tight leading-[0.96] text-[clamp(2.35rem,4.5vw,4.85rem)] select-none"
+        className="font-display font-extrabold uppercase tracking-tight leading-[0.96] text-[clamp(2.35rem,4.5vw,4.85rem)] select-none text-left md:text-center lg:text-left"
         aria-label="PAHAM BISNISNYA. OTOMATISKAN SISTEMNYA."
       >
         <span className="sr-only">PAHAM BISNISNYA. OTOMATISKAN SISTEMNYA.</span>
@@ -111,7 +111,7 @@ export default function HeroHeadlineTypewriter() {
   if (!isClient) {
     return (
       <div
-        className="font-display font-extrabold uppercase tracking-tight leading-[0.96] text-[clamp(2.35rem,4.5vw,4.85rem)] select-none"
+        className="font-display font-extrabold uppercase tracking-tight leading-[0.96] text-[clamp(2.35rem,4.5vw,4.85rem)] select-none text-left md:text-center lg:text-left"
         aria-label="PAHAM BISNISNYA. OTOMATISKAN SISTEMNYA."
       >
         <span className="sr-only">PAHAM BISNISNYA. OTOMATISKAN SISTEMNYA.</span>
@@ -139,26 +139,26 @@ export default function HeroHeadlineTypewriter() {
 
   return (
     <div
-      className="font-display font-extrabold uppercase tracking-tight leading-[0.96] text-[clamp(2.35rem,4.5vw,4.85rem)] select-none"
+      className="font-display font-extrabold uppercase tracking-tight leading-[0.96] text-[clamp(2.35rem,4.5vw,4.85rem)] select-none text-left md:text-center lg:text-left"
       aria-label="PAHAM BISNISNYA. OTOMATISKAN SISTEMNYA."
     >
       <span className="sr-only">PAHAM BISNISNYA. OTOMATISKAN SISTEMNYA.</span>
 
       {/* Line 01: PAHAM BISNISNYA. (Completely static, warm white #F7F1EB) */}
-      <div className="overflow-hidden text-[#F7F1EB]">
+      <div className="overflow-hidden text-[#F7F1EB] text-left md:text-center lg:text-left">
         {LINE_1}
       </div>
 
       {/* Line 02: OTOMATISKAN (First word of animated sentence, brand orange #F45B1A) */}
       <div
         aria-hidden="true"
-        className="relative min-h-[1.02em] flex items-baseline overflow-hidden text-[#F45B1A]"
+        className="relative min-h-[1.02em] flex items-baseline justify-start md:justify-center lg:justify-start overflow-hidden text-[#F45B1A]"
       >
         {/* Phantom text: locks layout height and line metrics permanently */}
         <span className="invisible select-none pointer-events-none" aria-hidden="true">
           {WORD_1}
         </span>
-        <div className="absolute inset-0 flex items-baseline text-[#F45B1A]">
+        <div className="absolute inset-0 flex items-baseline justify-start md:justify-center lg:justify-start text-[#F45B1A]">
           <span>{line2Text}</span>
           {isCursorOnLine2 && <Cursor />}
         </div>
@@ -167,13 +167,13 @@ export default function HeroHeadlineTypewriter() {
       {/* Line 03: SISTEMNYA. (Second word of animated sentence, warm white #F7F1EB) */}
       <div
         aria-hidden="true"
-        className="relative min-h-[1.02em] flex items-baseline overflow-hidden text-[#F7F1EB]"
+        className="relative min-h-[1.02em] flex items-baseline justify-start md:justify-center lg:justify-start overflow-hidden text-[#F7F1EB]"
       >
         {/* Phantom text: locks layout height and line metrics permanently */}
         <span className="invisible select-none pointer-events-none" aria-hidden="true">
           {WORD_2}
         </span>
-        <div className="absolute inset-0 flex items-baseline text-[#F7F1EB]">
+        <div className="absolute inset-0 flex items-baseline justify-start md:justify-center lg:justify-start text-[#F7F1EB]">
           <span>{line3Text}</span>
           {isCursorOnLine3 && <Cursor />}
         </div>

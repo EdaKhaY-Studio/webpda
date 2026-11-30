@@ -258,7 +258,7 @@ const blogPosts = [
     coverImageSmall: "/images/blog/apa-itu-web-aplikasi-cover-640.webp",
     coverAlt: "Ponsel yang menampilkan halaman pesan kebab di samping kemasan makanan pada meja kedai.",
     author: "Kholid Yagha",
-    authorRole: "Founder Paham Digital Agency",
+    authorRole: "Founder dan Owner Paham Digital Agency",
     publisher: "Paham Digital Agency",
     featured: false,
     seoTitle: "Apa Itu Web Aplikasi? Jenis, Contoh & Desainnya",
